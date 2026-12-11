@@ -47,15 +47,18 @@ ORACION = "OH DIOS, PELEA MIS BATALLAS, DEFIENDA MI HONRA, SUMÉRGEME EN EL RIO 
 def layout(titulo, contenido, sidebar=""):
     return f"""<!DOCTYPE html><html><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>{titulo} - NACION DE GRACIA</title><style>
     *{{box-sizing:border-box}} body{{margin:0;font-family:'Segoe UI',Arial,sans-serif;color:#e6edf3;background:#010409 url('https://raw.githubusercontent.com/ceacge-com/nacionde-degracia/main/fondo.jpg') no-repeat center center fixed;background-size:cover}}
-    a{{color:#58a6ff;text-decoration:none}} .top{{background:rgba(1,4,9,0.95);padding:12px 18px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #30363d;position:sticky;top:0;z-index:10}}
-    .top b{{font-size:20px}} .top span{{color:#58a6ff}} .top a{{background:#21262d;border:1px solid #30363d;padding:8px 14px;border-radius:6px;color:#fff;font-weight:600;margin-left:6px}}
+    body::before{{content:'';position:fixed;inset:0;background:linear-gradient(180deg, rgba(1,4,9,0.55), rgba(1,4,9,0.82));z-index:-1}}
+    a{{color:#58a6ff;text-decoration:none}}
+    .top{{background:rgba(1,4,9,0.92);backdrop-filter:blur(10px);padding:14px 20px;display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #d4af37;position:sticky;top:0;z-index:10;box-shadow:0 4px 25px rgba(0,0,0,0.6)}}
+    .top b{{font-size:22px;letter-spacing:1px;text-shadow:0 0 18px rgba(212,175,55,0.7)}} .top span{{color:#d4af37}} .top a{{background:#21262d;border:1px solid #d4af37;padding:8px 14px;border-radius:20px;color:#fff;font-weight:600;margin-left:6px}}
     .grid{{max-width:1300px;margin:auto;display:grid;grid-template-columns:250px 1fr 300px;gap:16px;padding:16px}} @media(max-width:900px){{.grid{{grid-template-columns:1fr}}}}
-    .side,.main,.right{{background:rgba(13,17,23,0.94);border:1px solid #30363d;border-radius:12px;padding:16px}} .side a{{display:block;padding:10px 12px;border-radius:8px;color:#e6edf3;margin:4px 0;border:1px solid transparent}} .side a:hover{{background:#161b22;border-color:#30363d}}
-    h1,h2,h3{{color:#fff;margin:8px 0}} h2{{font-size:20px;border-bottom:1px solid #30363d;padding-bottom:8px}} p{{color:#c9d1d9}} small{{color:#8b949e}}
-    input,select,textarea{{width:100%;padding:11px;margin:6px 0;background:#0d1117;border:1px solid #30363d;border-radius:8px;color:#fff;font-size:14px}}
-    .btn{{display:inline-block;background:#238636;color:#fff;padding:10px 18px;border-radius:8px;font-weight:700;border:0;cursor:pointer;margin:4px 2px}} .btn-blue{{background:#1f6feb}} .btn-ghost{{background:#21262d;border:1px solid #30363d}}
-    table{{width:100%;border-collapse:collapse}} th{{background:#161b22;text-align:left;padding:10px;border-bottom:1px solid #30363d}} td{{padding:9px;border-bottom:1px solid #21262d;color:#c9d1d9}}
-    img{{max-width:100%;border-radius:10px}} .oracion{{font-size:20px;font-weight:800;text-align:center;line-height:1.6;color:#fff;background:linear-gradient(135deg,#1f6feb,#da3633);padding:20px;border-radius:12px}} .badge{{background:#1f6feb;color:#fff;padding:5px 12px;border-radius:20px;font-size:12px;font-weight:700}} .card{{background:#161b22;border:1px solid #30363d;border-radius:10px;padding:14px;margin:10px 0}}
+    .side,.main,.right{{background:rgba(13,17,23,0.88);backdrop-filter:blur(12px);border:1px solid rgba(212,175,55,0.45);border-radius:16px;padding:16px;box-shadow:0 10px 30px rgba(0,0,0,0.45)}}
+    .side a{{display:block;padding:10px 12px;border-radius:10px;color:#e6edf3;margin:4px 0;border:1px solid transparent}} .side a:hover{{background:#161b22;border-color:#d4af37}}
+    h1{{font-size:32px;background:linear-gradient(90deg,#fff,#d4af37,#fff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;text-align:center}} h2{{color:#fff;font-size:21px;border-bottom:2px solid #d4af37;padding-bottom:8px}} h3{{color:#d4af37}} p{{color:#c9d1d9}} small{{color:#8b949e}} label{{color:#d4af37;font-weight:700;font-size:13px;margin-top:8px;display:block}}
+    input,select,textarea{{width:100%;padding:11px;margin:6px 0;background:#0d1117;border:1px solid #30363d;border-radius:10px;color:#fff;font-size:14px}}
+    .btn{{display:inline-block;background:linear-gradient(135deg,#d4af37,#b8860b);color:#000;padding:10px 18px;border-radius:20px;font-weight:800;border:0;cursor:pointer;margin:4px 2px;box-shadow:0 4px 15px rgba(212,175,55,0.4)}} .btn-blue{{background:linear-gradient(135deg,#1f6feb,#0d3b8a);color:#fff}} .btn-ghost{{background:#21262d;border:1px solid #30363d;color:#fff}}
+    table{{width:100%;border-collapse:collapse}} th{{background:#161b22;text-align:left;padding:10px;border-bottom:1px solid #d4af37;color:#d4af37}} td{{padding:9px;border-bottom:1px solid #21262d;color:#c9d1d9;vertical-align:top}}
+    img{{max-width:100%;border-radius:12px;border:1px solid rgba(212,175,55,0.4)}} .oracion{{font-size:20px;font-weight:800;text-align:center;line-height:1.6;color:#fff;background:linear-gradient(135deg,#1f6feb,#d4af37,#da3633);padding:22px;border-radius:16px;box-shadow:0 0 25px rgba(212,175,55,0.35)}} .badge{{background:linear-gradient(135deg,#d4af37,#b8860b);color:#000;padding:6px 14px;border-radius:20px;font-size:12px;font-weight:800;display:inline-block}} .card{{background:rgba(22,27,34,0.92);border:1px solid rgba(212,175,55,0.35);border-radius:14px;padding:14px;margin:10px 0;box-shadow:0 6px 20px rgba(0,0,0,0.35)}} .func{{color:#d4af37;font-weight:800}} .seccion-publica{{border:2px solid rgba(212,175,55,0.5);border-radius:16px;padding:14px;margin:14px 0;background:rgba(13,17,23,0.7)}}
     </style></head><body><div class='top'><b>⛪ <span>NACION</span> DE GRACIA</b><div><a href='/'>🏠 Inicio</a><a href='/publico'>🌍 Público</a><a href='/login'>Admin</a></div></div><div class='grid'><div class='side'><h3>Menú</h3><a href='/'>🏠 Inicio</a><a href='/publico'>🌍 Público</a><a href='/publico/imagenes'>📸 Imágenes</a><a href='/publico/iglesia'>⛪ Nación de Gracia</a><a href='/publico/oracion'>🙏 Mi Oración Profética</a><a href='/publico/anuncios'>📢 Anuncios</a><a href='/login'>🔐 Admin General</a>{sidebar}</div><div class='main'>{contenido}</div><div class='right'><h3>📢 Anuncios Recientes</h3><p>Domingo 9:30<br>Miércoles 17:30<br>Bata, B/ANUSCA<br>Después del Puente Aéreo</p><div class='card'><b>🙏 Oración Profética</b><p>{ORACION}</p></div><p><small>Nación de Gracia - Bata, Guinea Ecuatorial</small></p></div></div></body></html>"""
 
 def req_login():
@@ -65,12 +68,19 @@ def req_login():
 def inicio():
     db = get_db()
     an = db.execute("SELECT * FROM anuncios ORDER BY id DESC LIMIT 3").fetchall()
-    an_html = "".join([f"<div class='card'><b>{a['titulo']}</b><p>{a['texto']}</p><small>{a['fecha']}</small></div>" for a in an])
-    return layout("Inicio", f"<h1>⛪ NACION DE GRACIA</h1><p>Bienvenidos a la casa de Dios en Bata. Fe, Familia y Gracia.</p><span class='badge'>BATA - B/ANUSCA - DESPUÉS DEL PUENTE AÉREO</span><div class='oracion' style='margin-top:14px'>{ORACION}</div><h2>📢 Anuncios - Lo Primero</h2>{an_html}<a class='btn btn-blue' href='/publico/anuncios'>Ver Anuncios y Responder</a> <a class='btn' href='/publico'>Ir a Público</a>")
+    img = db.execute("SELECT * FROM imagenes ORDER BY id DESC LIMIT 4").fetchall()
+    an_html = "".join([f"<div class='card'><b>{a['titulo']}</b><p>{a['texto']}</p><small>{a['fecha']}</small><form method='post' action='/publico/anuncios'><input type='hidden' name='anuncio_id' value='{a['id']}'><input name='nombre' placeholder='Nombre' required><input name='apellidos' placeholder='Apellidos' required><input name='responsabilidad' placeholder='Responsabilidad en la iglesia' required><textarea name='mensaje' placeholder='Tu respuesta...' required></textarea><button class='btn'>Responder - Va al Admin</button></form></div>" for a in an])
+    img_html = "".join([f"<div class='card'><img src='/uploads/{r['archivo']}'><p>{r['titulo']}</p></div>" for r in img])
+    return layout("Inicio", f"<h1>⛪ NACION DE GRACIA</h1><p style='text-align:center'>Bienvenidos a la casa de Dios en Bata. Fe, Familia y Gracia.</p><div style='text-align:center'><span class='badge'>BATA - B/ANUSCA - DESPUÉS DEL PUENTE AÉREO</span></div><div class='seccion-publica'><h2>📢 ANUNCIOS - LO PRIMERO</h2>{an_html}<p><small>Responde aquí mismo con tu nombre, apellidos y responsabilidad.</small></p></div><div class='seccion-publica'><h2>📸 IMÁGENES</h2>{img_html if img_html else '<p>Aún no hay imágenes.</p>'}<a class='btn btn-blue' href='/publico/imagenes'>Ver Todas las Imágenes</a></div><div class='seccion-publica'><h2>⛪ NACIÓN DE GRACIA</h2><p><b>Dirección:</b> Guinea Ecuatorial, Bata, B/ANUSCA, Después del Puente Aéreo</p><p><b>HORARIOS:</b><br>Miércoles a las 17:30<br>Domingo a las 9:30</p></div><div class='seccion-publica'><h2>🙏 MI ORACIÓN PROFÉTICA</h2><div class='oracion'>{ORACION}</div></div>")
 
 @app.route('/publico')
 def publico():
-    return layout("Público", "<h2>🌍 PÚBLICO</h2><div class='card'><a class='btn btn-blue' href='/publico/imagenes'>📸 IMÁGENES</a> <a class='btn' href='/publico/iglesia'>⛪ NACION DE GRACIA</a> <a class='btn' href='/publico/oracion'>🙏 MI ORACIÓN PROFÉTICA</a> <a class='btn' href='/publico/anuncios'>📢 ANUNCIOS</a></div><p>Elige una opción para ver la información pública de la iglesia.</p>")
+    db = get_db()
+    an = db.execute("SELECT * FROM anuncios ORDER BY id DESC").fetchall()
+    img = db.execute("SELECT * FROM imagenes ORDER BY id DESC").fetchall()
+    an_html = "".join([f"<div class='card'><b>{a['titulo']}</b><p>{a['texto']}</p><small>{a['fecha']}</small><form method='post' action='/publico/anuncios'><input type='hidden' name='anuncio_id' value='{a['id']}'><input name='nombre' placeholder='Nombre' required><input name='apellidos' placeholder='Apellidos' required><input name='responsabilidad' placeholder='Responsabilidad' required><textarea name='mensaje' placeholder='Tu respuesta...' required></textarea><button class='btn'>Responder</button></form></div>" for a in an])
+    img_html = "".join([f"<div class='card'><img src='/uploads/{r['archivo']}'><p>{r['titulo']}</p></div>" for r in img])
+    return layout("Público", f"<h2>🌍 PÚBLICO - TODO VISIBLE AL ENTRAR</h2><div class='seccion-publica'><h2>📢 ANUNCIOS</h2>{an_html}</div><div class='seccion-publica'><h2>📸 IMÁGENES</h2>{img_html if img_html else '<p>Aún no hay imágenes.</p>'}</div><div class='seccion-publica'><h2>⛪ NACIÓN DE GRACIA</h2><p>Bata, B/ANUSCA, Después del Puente Aéreo<br>Miércoles 17:30 - Domingo 9:30</p></div><div class='seccion-publica'><h2>🙏 MI ORACIÓN PROFÉTICA</h2><div class='oracion'>{ORACION}</div></div>")
 
 @app.route('/publico/imagenes', methods=['GET','POST'])
 def pub_imagenes():
@@ -85,7 +95,7 @@ def pub_imagenes():
             return redirect('/publico/imagenes')
     rows = db.execute("SELECT * FROM imagenes ORDER BY id DESC").fetchall()
     gal = "".join([f"<div class='card'><img src='/uploads/{r['archivo']}'><p>{r['titulo']}</p></div>" for r in rows])
-    up = "<div class='card'><h3>Subir Imagen (Admin)</h3><form method='post' enctype='multipart/form-data'><input name='titulo' placeholder='Comentario de la imagen'><input type='file' name='foto' required><button class='btn'>Subir</button></form></div>" if req_login() else ""
+    up = "<div class='card'><h3>Subir Imagen (Admin)</h3><form method='post' enctype='multipart/form-data'><label>Comentario de la imagen</label><input name='titulo' placeholder='Comentario de la imagen'><input type='file' name='foto' required><button class='btn'>Subir</button></form></div>" if req_login() else ""
     return layout("Imágenes", f"<h2>📸 IMÁGENES</h2>{up}{gal if gal else '<p>Aún no hay imágenes.</p>'}")
 
 @app.route('/publico/iglesia')
@@ -106,7 +116,7 @@ def pub_anuncios():
     an = db.execute("SELECT * FROM anuncios ORDER BY id DESC").fetchall()
     html = ""
     for a in an:
-        html += f"<div class='card'><b>{a['titulo']}</b><p>{a['texto']}</p><small>{a['fecha']}</small><form method='post'><input type='hidden' name='anuncio_id' value='{a['id']}'><input name='nombre' placeholder='Nombre' required><input name='apellidos' placeholder='Apellidos' required><input name='responsabilidad' placeholder='Responsabilidad en la iglesia' required><textarea name='mensaje' placeholder='Tu respuesta...' required></textarea><button class='btn'>Responder - Va al Admin</button></form></div>"
+        html += f"<div class='card'><b>{a['titulo']}</b><p>{a['texto']}</p><small>{a['fecha']}</small><form method='post'><input type='hidden' name='anuncio_id' value='{a['id']}'><label>Nombre</label><input name='nombre' placeholder='Nombre' required><label>Apellidos</label><input name='apellidos' placeholder='Apellidos' required><label>Responsabilidad</label><input name='responsabilidad' placeholder='Responsabilidad en la iglesia' required><label>Tu respuesta</label><textarea name='mensaje' placeholder='Tu respuesta...' required></textarea><button class='btn'>Responder - Va al Admin</button></form></div>"
     return layout("Anuncios", f"<h2>📢 ANUNCIOS</h2><p>Los anuncios aparecen LO PRIMERO. Puedes responder con tu nombre, apellidos y responsabilidad.</p>{html}")
 
 @app.route('/login', methods=['GET','POST'])
@@ -118,7 +128,7 @@ def login():
             session['user'] = u['user']
             return redirect('/admin')
         return layout("Login", "<div class='card'><p>Usuario o contraseña incorrecta</p></div>")
-    return layout("Login", "<h2>🔐 ADMIN GENERAL</h2><div class='card'><form method='post'><input name='user' placeholder='Usuario' required><input type='password' name='pass' placeholder='Contraseña' required><button class='btn'>Entrar</button></form><p><small>Usuario: admin / Contraseña: 1234</small></p></div>")
+    return layout("Login", "<h2>🔐 ADMIN GENERAL</h2><div class='card'><form method='post'><label>Usuario</label><input name='user' placeholder='Usuario' required><label>Contraseña</label><input type='password' name='pass' placeholder='Contraseña' required><button class='btn'>Entrar</button></form><p><small>Usuario: admin / Contraseña: 1234</small></p></div>")
 
 @app.route('/logout')
 def logout():
@@ -128,7 +138,7 @@ def logout():
 @app.route('/admin')
 def admin():
     if not req_login(): return redirect('/login')
-    return layout("Admin General", "<h2>⚙️ ADMIN GENERAL</h2><div class='card'><a class='btn btn-blue' href='/admin/administracion'>1. ADMINISTRACIÓN</a> <a class='btn' href='/admin/finanzas'>2. FINANZAS</a> <a class='btn' href='/admin/usuarios'>3. USUARIOS</a> <a class='btn' href='/admin/mensajeria'>4. MENSAJERÍA</a></div><p>4 botones del Admin General según tu documento.</p>")
+    return layout("Admin General", "<h2>⚙️ ADMIN GENERAL</h2><div class='card'><a class='btn btn-blue' href='/admin/administracion'>1. ADMINISTRACIÓN</a> <a class='btn' href='/admin/finanzas'>2. FINANZAS</a> <a class='btn' href='/admin/usuarios'>3. USUARIOS</a> <a class='btn' href='/admin/mensajeria'>4. MENSAJERÍA</a></div>")
 
 @app.route('/admin/administracion')
 def administracion():
@@ -144,8 +154,30 @@ def cultos():
         db.commit()
         return redirect('/admin/cultos')
     rows = db.execute("SELECT * FROM cultos ORDER BY id DESC").fetchall()
-    tr = "".join([f"<tr><td>{r['fecha']}</td><td>{r['apertura']}</td><td>{r['alabanzas']}</td><td>{r['oracion1']}, {r['oracion2']}, {r['oracion3']}, {r['oracion4']}</td><td>{r['testimonios']}</td><td>{r['anuncios_enc']}</td></tr>" for r in rows])
-    return layout("Cultos Domingo", f"<h2>⛪ CULTOS DE DOMINGO - Programa</h2><div class='card'><form method='post'><input type='date' name='fecha' required><input name='apertura' placeholder='Apertura - Nombre encargado' required><input name='alabanzas' placeholder='Alabanzas - Encargado'><input name='oracion1' placeholder='Oración 1 - Nombre'><input name='oracion2' placeholder='Oración 2 - Nombre'><input name='oracion3' placeholder='Oración 3 - Nombre'><input name='oracion4' placeholder='Oración 4 - Nombre'><input name='testimonios' placeholder='Testimonios - Encargado'><input name='anuncios_enc' placeholder='Anuncios - Encargado'><button class='btn'>Guardar Programa Domingo</button></form></div><div class='card'><table><tr><th>Fecha</th><th>Apertura</th><th>Alabanzas</th><th>Oración (4)</th><th>Testimonios</th><th>Anuncios</th></tr>{tr}</table></div>")
+    # NUEVO: cada programa se muestra con FUNCION: NOMBRE, para que no se confunda
+    prog = ""
+    for r in rows:
+        prog += f"""<div class='card'><b>📅 Culto Domingo - {r['fecha']}</b><table>
+        <tr><td><span class='func'>Apertura:</span></td><td>{r['apertura']}</td></tr>
+        <tr><td><span class='func'>Alabanzas:</span></td><td>{r['alabanzas']}</td></tr>
+        <tr><td><span class='func'>Oración 1:</span></td><td>{r['oracion1']}</td></tr>
+        <tr><td><span class='func'>Oración 2:</span></td><td>{r['oracion2']}</td></tr>
+        <tr><td><span class='func'>Oración 3:</span></td><td>{r['oracion3']}</td></tr>
+        <tr><td><span class='func'>Oración 4:</span></td><td>{r['oracion4']}</td></tr>
+        <tr><td><span class='func'>Testimonios:</span></td><td>{r['testimonios']}</td></tr>
+        <tr><td><span class='func'>Anuncios:</span></td><td>{r['anuncios_enc']}</td></tr>
+        </table></div>"""
+    return layout("Cultos Domingo", f"""<h2>⛪ CULTOS DE DOMINGO - Programa</h2><div class='card'><form method='post'>
+    <label>Fecha del Culto</label><input type='date' name='fecha' required>
+    <label>Apertura: Nombre del que apertura</label><input name='apertura' placeholder='Ej: Pastor Juan - Apertura' required>
+    <label>Alabanzas: Nombre del encargado</label><input name='alabanzas' placeholder='Ej: María - Alabanzas'>
+    <label>Oración 1: Nombre</label><input name='oracion1' placeholder='Ej: Pedro - Oración 1'>
+    <label>Oración 2: Nombre</label><input name='oracion2' placeholder='Ej: Ana - Oración 2'>
+    <label>Oración 3: Nombre</label><input name='oracion3' placeholder='Ej: Luis - Oración 3'>
+    <label>Oración 4: Nombre</label><input name='oracion4' placeholder='Ej: Sara - Oración 4'>
+    <label>Testimonios: Nombre del encargado</label><input name='testimonios' placeholder='Ej: Carlos - Testimonios'>
+    <label>Anuncios: Nombre del encargado</label><input name='anuncios_enc' placeholder='Ej: Elena - Anuncios'>
+    <button class='btn'>Guardar Programa Domingo</button></form></div><h3>Programas Guardados</h3>{prog if prog else '<p>Aún no hay programas.</p>'}""")
 
 @app.route('/admin/gabinete', methods=['GET','POST'])
 def gabinete():
@@ -157,7 +189,7 @@ def gabinete():
         return redirect('/admin/gabinete')
     rows = db.execute("SELECT * FROM gabinete ORDER BY id DESC").fetchall()
     tr = "".join([f"<tr><td>{r['nombre']}</td><td>{r['responsabilidad']}</td><td>{r['funcion']}</td></tr>" for r in rows])
-    return layout("Gabinete", f"<h2>👔 ADMINISTRACIÓN PASTORAL - Cuadrante del Gabinete</h2><div class='card'><form method='post'><input name='nombre' placeholder='Nombre completo' required><input name='responsabilidad' placeholder='Responsabilidad en la Iglesia'><input name='funcion' placeholder='Función en el culto'><button class='btn'>Añadir al Gabinete</button></form></div><div class='card'><table><tr><th>Nombre</th><th>Responsabilidad</th><th>Función en Culto</th></tr>{tr}</table></div>")
+    return layout("Gabinete", f"<h2>👔 ADMINISTRACIÓN PASTORAL - Cuadrante del Gabinete</h2><div class='card'><form method='post'><label>Nombre completo</label><input name='nombre' placeholder='Nombre completo' required><label>Responsabilidad</label><input name='responsabilidad' placeholder='Responsabilidad en la Iglesia'><label>Función en el culto</label><input name='funcion' placeholder='Función en el culto'><button class='btn'>Añadir al Gabinete</button></form></div><div class='card'><table><tr><th>Nombre</th><th>Responsabilidad</th><th>Función en Culto</th></tr>{tr}</table></div>")
 
 @app.route('/admin/miembros', methods=['GET','POST'])
 def miembros_admin():
@@ -169,7 +201,7 @@ def miembros_admin():
         return redirect('/admin/miembros')
     rows = db.execute("SELECT * FROM miembros_admin ORDER BY id DESC").fetchall()
     tr = "".join([f"<tr><td>{r['nombre']} {r['apellidos']}</td><td>{r['responsabilidad']}</td><td>{r['telefono']}</td><td>{r['residencia']}</td><td>{r['horario']}</td></tr>" for r in rows])
-    return layout("Miembros Admin", f"<h2>👥 MIEMBROS ADMINISTRATIVOS Y GABINETE</h2><div class='card'><form method='post'><input name='nombre' placeholder='Nombre' required><input name='apellidos' placeholder='Apellidos' required><input name='responsabilidad' placeholder='Responsabilidad'><input name='telefono' placeholder='Teléfono de contacto'><input name='residencia' placeholder='Residencia'><input name='horario' placeholder='Horario laboral actual'><button class='btn'>Añadir Miembro</button></form></div><div class='card'><table><tr><th>Nombre</th><th>Responsabilidad</th><th>Teléfono</th><th>Residencia</th><th>Horario</th></tr>{tr}</table></div>")
+    return layout("Miembros Admin", f"<h2>👥 MIEMBROS ADMINISTRATIVOS Y GABINETE</h2><div class='card'><form method='post'><label>Nombre</label><input name='nombre' placeholder='Nombre' required><label>Apellidos</label><input name='apellidos' placeholder='Apellidos' required><label>Responsabilidad</label><input name='responsabilidad' placeholder='Responsabilidad'><label>Teléfono</label><input name='telefono' placeholder='Teléfono de contacto'><label>Residencia</label><input name='residencia' placeholder='Residencia'><label>Horario laboral</label><input name='horario' placeholder='Horario laboral actual'><button class='btn'>Añadir Miembro</button></form></div><div class='card'><table><tr><th>Nombre</th><th>Responsabilidad</th><th>Teléfono</th><th>Residencia</th><th>Horario</th></tr>{tr}</table></div>")
 
 @app.route('/admin/actividades', methods=['GET','POST'])
 def actividades():
@@ -181,7 +213,7 @@ def actividades():
         return redirect('/admin/actividades')
     rows = db.execute("SELECT * FROM actividades ORDER BY id DESC").fetchall()
     html = "".join([f"<div class='card'><b>{r['titulo']}</b> - {r['fecha']}<p>{r['detalle']}</p></div>" for r in rows])
-    return layout("Actividades", f"<h2>📅 ACTIVIDADES ADMINISTRATIVAS</h2><div class='card'><form method='post'><input name='titulo' placeholder='Título actividad' required><input type='date' name='fecha'><textarea name='detalle' placeholder='Detalle'></textarea><button class='btn'>Registrar Actividad</button></form></div>{html}")
+    return layout("Actividades", f"<h2>📅 ACTIVIDADES ADMINISTRATIVAS</h2><div class='card'><form method='post'><label>Título</label><input name='titulo' placeholder='Título actividad' required><label>Fecha</label><input type='date' name='fecha'><label>Detalle</label><textarea name='detalle' placeholder='Detalle'></textarea><button class='btn'>Registrar Actividad</button></form></div>{html}")
 
 @app.route('/admin/anuncios', methods=['GET','POST'])
 def anuncios_admin():
@@ -193,7 +225,7 @@ def anuncios_admin():
         return redirect('/admin/anuncios')
     rows = db.execute("SELECT * FROM anuncios ORDER BY id DESC").fetchall()
     html = "".join([f"<div class='card'><b>{r['titulo']}</b><p>{r['texto']}</p></div>" for r in rows])
-    return layout("Anuncios Admin", f"<h2>📢 Crear Anuncios</h2><div class='card'><form method='post'><input name='titulo' placeholder='Título' required><textarea name='texto' placeholder='Texto del anuncio' required></textarea><button class='btn'>Publicar - Aparece LO PRIMERO en Público</button></form></div>{html}")
+    return layout("Anuncios Admin", f"<h2>📢 Crear Anuncios</h2><div class='card'><form method='post'><label>Título</label><input name='titulo' placeholder='Título' required><label>Texto</label><textarea name='texto' placeholder='Texto del anuncio' required></textarea><button class='btn'>Publicar - Aparece LO PRIMERO en Público</button></form></div>{html}")
 
 @app.route('/admin/mensajeria')
 def mensajeria():
@@ -212,7 +244,7 @@ def finanzas():
             return redirect('/admin/finanzas')
         return layout("Finanzas", "<div class='card'><p>Contraseña de Finanzas incorrecta. Prueba: finanzas123</p></div>")
     if not session.get('finanzas'):
-        return layout("Finanzas", "<h2>🔒 FINANZAS - Contraseña</h2><div class='card'><form method='post'><input type='password' name='clave' placeholder='Contraseña Finanzas' required><button class='btn'>Entrar a Finanzas</button></form><p><small>Clave inicial: finanzas123 - la puedes cambiar en Usuarios</small></p></div>")
+        return layout("Finanzas", "<h2>🔒 FINANZAS - Contraseña</h2><div class='card'><form method='post'><label>Contraseña Finanzas</label><input type='password' name='clave' placeholder='Contraseña Finanzas' required><button class='btn'>Entrar a Finanzas</button></form><p><small>Clave inicial: finanzas123</small></p></div>")
     return layout("Finanzas", "<h2>💰 FINANZAS</h2><div class='card'><a class='btn btn-blue' href='/admin/ofrendas'>OFRENDAS</a> <a class='btn' href='/admin/semillas'>SEMILLAS</a> <a class='btn' href='/admin/otras'>OTRAS ENTRADAS</a> <a class='btn' href='/admin/balance'>BALANCE MENSUAL</a></div>")
 
 @app.route('/admin/ofrendas', methods=['GET','POST'])
@@ -226,7 +258,7 @@ def ofrendas():
         return redirect('/admin/ofrendas')
     rows = db.execute("SELECT * FROM ofrendas ORDER BY id DESC").fetchall()
     tr = "".join([f"<tr><td>{r['fecha']}</td><td>{r['cantidad']} FCFA</td><td>{r['gastos']} FCFA</td><td><b>{r['restante']} FCFA</b></td></tr>" for r in rows])
-    return layout("Ofrendas", f"<h2>🎁 OFRENDAS</h2><div class='card'><form method='post'><input type='date' name='fecha' required><input type='number' name='cantidad' placeholder='Cantidad de ofrendas FCFA' required><input type='number' name='gastos' placeholder='Gastos inmediatos FCFA' value='0'><button class='btn'>Registrar Ofrenda</button></form></div><div class='card'><table><tr><th>Fecha Culto</th><th>Cantidad</th><th>Gastos</th><th>Total Restante</th></tr>{tr}</table></div>")
+    return layout("Ofrendas", f"<h2>🎁 OFRENDAS</h2><div class='card'><form method='post'><label>Fecha Culto</label><input type='date' name='fecha' required><label>Cantidad</label><input type='number' name='cantidad' placeholder='Cantidad de ofrendas FCFA' required><label>Gastos inmediatos</label><input type='number' name='gastos' placeholder='Gastos inmediatos FCFA' value='0'><button class='btn'>Registrar Ofrenda</button></form></div><div class='card'><table><tr><th>Fecha Culto</th><th>Cantidad</th><th>Gastos</th><th>Total Restante</th></tr>{tr}</table></div>")
 
 @app.route('/admin/semillas', methods=['GET','POST'])
 def semillas():
@@ -239,7 +271,7 @@ def semillas():
         return redirect('/admin/semillas')
     rows = db.execute("SELECT * FROM semillas ORDER BY id DESC").fetchall()
     tr = "".join([f"<tr><td>{r['fecha']}</td><td>{r['cantidad']} FCFA</td><td>{r['predicador']}</td><td>{r['gastos']} FCFA</td><td><b>{r['restante']} FCFA</b></td></tr>" for r in rows])
-    return layout("Semillas", f"<h2>🌱 SEMILLAS</h2><div class='card'><form method='post'><input type='date' name='fecha' required><input type='number' name='cantidad' placeholder='Cantidad semilla FCFA' required><input name='predicador' placeholder='Predicador'><input type='number' name='gastos' placeholder='Gastos inmediatos' value='0'><button class='btn'>Registrar Semilla</button></form></div><div class='card'><table><tr><th>Fecha</th><th>Cantidad</th><th>Predicador</th><th>Gastos</th><th>Restante</th></tr>{tr}</table></div>")
+    return layout("Semillas", f"<h2>🌱 SEMILLAS</h2><div class='card'><form method='post'><label>Fecha</label><input type='date' name='fecha' required><label>Cantidad</label><input type='number' name='cantidad' placeholder='Cantidad semilla FCFA' required><label>Predicador</label><input name='predicador' placeholder='Predicador'><label>Gastos</label><input type='number' name='gastos' placeholder='Gastos inmediatos' value='0'><button class='btn'>Registrar Semilla</button></form></div><div class='card'><table><tr><th>Fecha</th><th>Cantidad</th><th>Predicador</th><th>Gastos</th><th>Restante</th></tr>{tr}</table></div>")
 
 @app.route('/admin/otras', methods=['GET','POST'])
 def otras():
@@ -251,7 +283,7 @@ def otras():
         return redirect('/admin/otras')
     rows = db.execute("SELECT * FROM otras ORDER BY id DESC").fetchall()
     tr = "".join([f"<tr><td>{r['fecha']}</td><td>{r['origen']}</td><td>{r['cantidad']} FCFA</td></tr>" for r in rows])
-    return layout("Otras Entradas", f"<h2>💵 OTRAS ENTRADAS</h2><div class='card'><form method='post'><input type='date' name='fecha' required><input name='origen' placeholder='Origen de la entrada - Ej: Donación, Venta' required><input type='number' name='cantidad' placeholder='Cantidad FCFA' required><button class='btn'>Registrar Entrada</button></form></div><div class='card'><table><tr><th>Fecha</th><th>Origen</th><th>Cantidad</th></tr>{tr}</table></div>")
+    return layout("Otras Entradas", f"<h2>💵 OTRAS ENTRADAS</h2><div class='card'><form method='post'><label>Fecha</label><input type='date' name='fecha' required><label>Origen</label><input name='origen' placeholder='Origen de la entrada - Ej: Donación, Venta' required><label>Cantidad</label><input type='number' name='cantidad' placeholder='Cantidad FCFA' required><button class='btn'>Registrar Entrada</button></form></div><div class='card'><table><tr><th>Fecha</th><th>Origen</th><th>Cantidad</th></tr>{tr}</table></div>")
 
 @app.route('/admin/balance', methods=['GET','POST'])
 def balance():
@@ -267,7 +299,7 @@ def balance():
     total_rec = suma('TOTAL RECAUDADO'); deudas = suma('DEUDAS'); gastos = suma('GASTOS'); restante = suma('TOTAL RESTANTE')
     rows = db.execute("SELECT * FROM balance ORDER BY id DESC").fetchall()
     tr = "".join([f"<tr><td>{r['mes']}</td><td>{r['tipo']}</td><td>{r['concepto']}</td><td>{r['monto']} FCFA</td></tr>" for r in rows])
-    return layout("Balance Mensual", f"<h2>📊 BALANCE MENSUAL</h2><div class='card'><p><b>TOTAL RECAUDADO:</b> {total_rec} FCFA | <b>DEUDAS:</b> {deudas} FCFA | <b>GASTOS:</b> {gastos} FCFA | <b>TOTAL RESTANTE:</b> {restante} FCFA</p><form method='post'><input name='mes' placeholder='Mes - Ej: Diciembre 2026' required><select name='tipo'><option>TOTAL RECAUDADO</option><option>DEUDAS</option><option>GASTOS</option><option>TOTAL RESTANTE</option></select><input name='concepto' placeholder='Concepto / Nombre de deuda'><input type='number' name='monto' placeholder='Monto FCFA' required><button class='btn'>+ Añadir</button></form></div><div class='card'><table><tr><th>Mes</th><th>Tipo</th><th>Concepto</th><th>Monto</th></tr>{tr}</table></div>")
+    return layout("Balance Mensual", f"<h2>📊 BALANCE MENSUAL</h2><div class='card'><p><b>TOTAL RECAUDADO:</b> {total_rec} FCFA | <b>DEUDAS:</b> {deudas} FCFA | <b>GASTOS:</b> {gastos} FCFA | <b>TOTAL RESTANTE:</b> {restante} FCFA</p><form method='post'><label>Mes</label><input name='mes' placeholder='Mes - Ej: Diciembre 2026' required><label>Tipo</label><select name='tipo'><option>TOTAL RECAUDADO</option><option>DEUDAS</option><option>GASTOS</option><option>TOTAL RESTANTE</option></select><label>Concepto</label><input name='concepto' placeholder='Concepto / Nombre de deuda'><label>Monto</label><input type='number' name='monto' placeholder='Monto FCFA' required><button class='btn'>+ Añadir</button></form></div><div class='card'><table><tr><th>Mes</th><th>Tipo</th><th>Concepto</th><th>Monto</th></tr>{tr}</table></div>")
 
 @app.route('/admin/usuarios', methods=['GET','POST'])
 def usuarios():
@@ -277,7 +309,7 @@ def usuarios():
         db.execute("UPDATE usuarios SET pass=? WHERE user='admin'", (generate_password_hash(request.form['nueva']),))
         db.commit()
         return layout("Usuarios", "<div class='card'><p>✅ Contraseña cambiada. Vuelve a entrar con la nueva.</p><a class='btn' href='/logout'>Salir</a></div>")
-    return layout("Usuarios", "<h2>👤 USUARIOS - Cambiar Contraseña</h2><div class='card'><form method='post'><input type='password' name='nueva' placeholder='Nueva contraseña' required><button class='btn'>Cambiar Contraseña Admin</button></form><p><small>Finanzas sigue con clave: finanzas123</small></p></div>")
+    return layout("Usuarios", "<h2>👤 USUARIOS - Cambiar Contraseña</h2><div class='card'><form method='post'><label>Nueva contraseña</label><input type='password' name='nueva' placeholder='Nueva contraseña' required><button class='btn'>Cambiar Contraseña Admin</button></form><p><small>Finanzas sigue con clave: finanzas123</small></p></div>")
 
 @app.route('/uploads/<path:filename>')
 def uploads(filename):
