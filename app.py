@@ -1,4 +1,4 @@
-from flask import Flask, request, redirect, session, g
+from flask import Flask, request, redirect, session, g 
 import sqlite3, base64, urllib.parse
 app = Flask(__name__)
 app.secret_key = "nacion-de-gracia-v2"
