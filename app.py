@@ -252,5 +252,6 @@ def admin_anuncios():
     return layout("Anuncios Admin", f"<div class='box'><a class='btn btn-ghost' href='/admin'>← Volver</a><h2>📢 ANUNCIOS - Crear para Publico</h2><p>Para crear un anuncio, entra aqui. Para ver las respuestas, ve a MENSAJERIA.</p><a class='btn' href='/admin/anuncios?nuevo=1'>(+) Crear Anuncio</a> <a class='btn btn-gold' href='/admin/mensajeria'>Ver Respuestas →</a></div>{form}<div class='box'><table><tr><th>Titulo</th><th>Texto</th><th>Fecha</th></tr>{filas}</table></div>")
 if __name__ == '__main__':
     with app.app_context(): init_db()
-    app.run(host='0.0.0.0', port=5000, debug=True)
-"""
+    import os
+    port = int(os.environ.get("PORT", 5000))
+    app.run(host='0.0.0.0', port=port)
