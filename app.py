@@ -36,14 +36,21 @@ def init_db():
     c.commit()
 def layout(titulo, contenido):
     return f"""<!DOCTYPE html><html><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>{titulo} - NACION DE GRACIA</title><style>
-    *{{box-sizing:border-box}} body{{margin:0;font-family:Arial;background:#FFF8E7;color:#222}}
-    .top{{background:#1A237E;color:#fff;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap}}
-    .top b{{font-size:20px}} .top span{{color:#FFD700}} .top a{{color:#fff;text-decoration:none;background:#FF6F00;padding:8px 12px;border-radius:20px;font-weight:bold}}
-    .wrap{{max-width:1100px;margin:auto;padding:14px}} .box{{background:#fff;border:1px solid #FFE0B2;border-radius:14px;padding:16px;margin-bottom:14px;box-shadow:0 2px 8px #0001}}
-    h1,h2{{color:#1A237E;margin:8px 0}} input,select,textarea{{width:100%;padding:11px;margin:6px 0;border:1px solid #ccc;border-radius:10px;font-size:15px}}
-    .btn{{display:inline-block;background:#1A237E;color:#fff;padding:10px 16px;border-radius:20px;text-decoration:none;font-weight:bold;margin:4px 2px;border:0;cursor:pointer}}
-    .btn-gold{{background:#FF8F00}} .btn-ghost{{background:#ECEFF1;color:#1A237E}} table{{width:100%;border-collapse:collapse}} th{{background:#1A237E;color:#fff;padding:9px;text-align:left}} td{{padding:9px;border-bottom:1px solid #eee}} img{{max-width:100%;border-radius:10px}} .oracion{{font-size:20px;font-weight:bold;text-align:center;line-height:1.6;color:#1A237E;background:#FFFDE7;padding:20px;border-radius:14px;border:2px solid #FFD700}}
-    </style></head><body><div class='top'><b>⛪ <span>NACION</span> DE GRACIA</b><div><a href='/'>Inicio</a> <a href='/login'>Admin</a></div></div><div class='wrap'>{contenido}<p style='text-align:center;color:#888'>Nacion de Gracia - Bata, Guinea Ecuatorial</p></div></body></html>"""
+    *{{box-sizing:border-box}} body{{margin:0;font-family:'Segoe UI',Arial,sans-serif;background:#0A1A3A;color:#222}}
+    .top{{background:linear-gradient(90deg,#0A1A3A,#1A237E);color:#fff;padding:16px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;border-bottom:3px solid #FFD700;position:sticky;top:0;z-index:10}}
+    .top b{{font-size:22px;letter-spacing:1px}} .top span{{color:#FFD700}} .top a{{color:#fff;text-decoration:none;background:#FF8F00;padding:9px 16px;border-radius:25px;font-weight:bold;font-size:14px}}
+    .hero{{background:linear-gradient(135deg,#1A237E,#0A1A3A);color:#fff;padding:24px;border-radius:18px;margin-bottom:16px;border:1px solid #FFD70033}}
+    .hero h1{{color:#fff;margin:0}} .hero p{{color:#E8EAF6}}
+    .wrap{{max-width:1100px;margin:auto;padding:16px}} .box{{background:#fff;border-radius:18px;padding:20px;margin-bottom:16px;box-shadow:0 8px 24px rgba(0,0,0,0.25);border-top:4px solid #FFD700}}
+    h1,h2{{color:#1A237E;margin:10px 0}} h1{{font-size:28px}} h2{{font-size:22px}}
+    input,select,textarea{{width:100%;padding:12px;margin:7px 0;border:1px solid #CFD8DC;border-radius:12px;font-size:15px;background:#F8FAFF}}
+    input:focus,textarea:focus{{outline:2px solid #FFD700;border-color:#1A237E}}
+    .btn{{display:inline-block;background:#1A237E;color:#fff;padding:11px 20px;border-radius:25px;text-decoration:none;font-weight:bold;margin:5px 3px;border:0;cursor:pointer;box-shadow:0 4px 10px #0002}}
+    .btn:hover{{background:#283593}} .btn-gold{{background:#FF8F00}} .btn-gold:hover{{background:#FF6F00}} .btn-ghost{{background:#ECEFF1;color:#1A237E;box-shadow:none}}
+    table{{width:100%;border-collapse:collapse;border-radius:12px;overflow:hidden}} th{{background:#1A237E;color:#fff;padding:11px;text-align:left}} td{{padding:10px;border-bottom:1px solid #ECEFF1}} tr:nth-child(even) td{{background:#F8FAFF}}
+    img{{max-width:100%;border-radius:14px}} .oracion{{font-size:21px;font-weight:bold;text-align:center;line-height:1.7;color:#1A237E;background:linear-gradient(180deg,#FFFDE7,#FFF8E1);padding:24px;border-radius:18px;border:2px solid #FFD700}}
+    .badge{{background:#FFD700;color:#1A237E;padding:6px 14px;border-radius:25px;font-weight:bold;font-size:13px}}
+    </style></head><body><div class='top'><b>⛪ <span>NACION</span> DE GRACIA</b><div><a href='/'>Inicio</a> <a href='/login'>Admin</a></div></div><div class='wrap'>{contenido}<p style='text-align:center;color:#90A4AE;font-size:13px'>Nacion de Gracia - Bata, Guinea Ecuatorial | Fe, Familia y Gracia</p></div></body></html>"""
 @app.route('/')
 def inicio():
     return layout("Inicio", "<div class='box'><h1>⛪ NACION DE GRACIA</h1><p>Bienvenido a la casa de Dios. Elige una opcion:</p><a class='btn btn-gold' href='/publico'>👥 PUBLICO</a> <a class='btn' href='/login'>🔐 ADMIN GENERAL</a></div><div class='box'><h2>📍 Nuestra Iglesia</h2><p><b>Guinea Ecuatorial, Bata, B/Anusca, Despues del Puente Aereo</b></p><p><b>Cultos:</b> Miercoles 17:30 | Domingo 9:30</p></div>")
