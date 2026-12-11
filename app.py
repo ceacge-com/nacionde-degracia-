@@ -71,7 +71,6 @@ def logout():
 def admin():
     if session.get('tipo') not in ['admin']: return redirect('/login')
     return layout("Admin General", f"<div class='box'><h1>🔐 ADMIN GENERAL</h1><p>Usuario: {session.get('usuario')}</p><a class='btn' href='/admin/administracion'>⚙️ ADMINISTRACION</a> <a class='btn btn-gold' href='/admin/finanzas-login'>💰 FINANZAS</a> <a class='btn' href='/admin/usuarios'>👤 USUARIOS</a> <a class='btn' href='/admin/mensajeria'>💬 MENSAJERIA</a><br><br><a class='btn btn-ghost' href='/logout'>Salir</a></div>")
-"""
 @app.route('/publico/imagenes', methods=['GET','POST'])
 def publico_imagenes():
     c = get_db()
@@ -119,7 +118,6 @@ def cultos_domingo():
     form = ""
     if nuevo == '1': form = "<div class='box'><h2>Crear Programa - Culto de Domingo</h2><form method='POST'><input name='fecha' type='date' required><input name='apertura' placeholder='APERTURA - Nombre de la persona encargada'><input name='alabanzas' placeholder='ALABANZAS - Nombre / Grupo'><input name='oracion1' placeholder='ORACION - Nombre 1'><input name='oracion2' placeholder='ORACION - Nombre 2'><input name='oracion3' placeholder='ORACION - Nombre 3'><input name='oracion4' placeholder='ORACION - Nombre 4'><input name='testimonios' placeholder='TESTIMONIOS - Nombre del que lleva los testimonios'><input name='anuncios_nombre' placeholder='ANUNCIOS - Nombre del que lleva los anuncios'><button class='btn'>Guardar Programa Domingo</button></form></div>"
     return layout("Cultos Domingo", f"<div class='box'><a class='btn btn-ghost' href='/admin/administracion'>← Volver</a><h2>⛪ CULTOS DE DOMINGO</h2><a class='btn' href='/admin/cultos-domingo?nuevo=1'>(+) Crear Programa</a></div>{form}<div class='box'><table><tr><th>Fecha</th><th>Apertura</th><th>Alabanzas</th><th>Oracion (4)</th><th>Testimonios</th><th>Anuncios</th></tr>{filas}</table></div>")
-"""
 @app.route('/admin/gabinete', methods=['GET','POST'])
 def gabinete():
     if session.get('tipo') not in ['admin']: return redirect('/login')
@@ -201,7 +199,6 @@ def otras_entradas():
     form = ""
     if nuevo == '1': form = "<div class='box'><h2>Registrar Otra Entrada</h2><form method='POST'><input name='fecha' type='date' required><input name='origen' placeholder='Origen de la entrada - Ej: Donacion, Venta, Alquiler...' required><input name='cantidad' placeholder='Cantidad en FCFA'><input name='nota' placeholder='Nota / Detalle'><button class='btn'>Guardar Entrada</button></form></div>"
     return layout("Otras Entradas", f"<div class='box'><a class='btn btn-ghost' href='/admin/finanzas'>← Volver a Finanzas</a><h2>➕ OTRAS ENTRADAS</h2><a class='btn' href='/admin/otras-entradas?nuevo=1'>(+) AÑADIR Entrada</a></div>{form}<div class='box'><table><tr><th>Fecha</th><th>Origen</th><th>Cantidad</th><th>Nota</th></tr>{filas}</table></div>")
-"""
 @app.route('/admin/balance', methods=['GET','POST'])
 def balance():
     if session.get('tipo') not in ['admin'] or not session.get('finanzas_ok'): return redirect('/admin/finanzas-login')
